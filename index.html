@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>stupid love story</title>
+
+  <!-- SweetAlert2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    body {
+      background: #1a1a1a;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<script>
+const frases = [
+  "Al fin y al cabo ser feliz es lo que debo exigirte",
+  "Y si ya eres feliz sin mí",
+  "no puedo contradecirte",
+  "Anoche mientras dormía bajo Dios",
+  "me dijo que vos ya te olvidaste de mí",
+  "Y sí, gracias a Dios que ya ni creo en Dios",
+  "Así que olvidé su voz",
+  "y me dormí para soñarte aquí"
+];
+
+let index = 0;
+
+function mostrarPopup() {
+  if (index < frases.length) {
+    Swal.fire({
+      title: "stupid love story",
+      text: frases[index],
+      confirmButtonText: "Siguiente",
+      background: "#2a2a2a",
+      color: "white",
+      confirmButtonColor: "#6aa3ff",
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+    }).then(() => {
+      index++;
+      mostrarPopup();
+    });
+  } else {
+    Swal.fire({
+      title: "Fin",
+      text: "Gracias por leer ❤️",
+      confirmButtonText: "Cerrar",
+      background: "#2a2a2a",
+      color: "white",
+      confirmButtonColor: "#6aa3ff",
+    });
+  }
+}
+
+window.onload = mostrarPopup;
+</script>
+
+</body>
+</html>
